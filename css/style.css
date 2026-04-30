@@ -122,10 +122,11 @@
   
   .test-accounts--sidebar {
     position: fixed;
-    top: 33%;
+    top: 40%;
     right: 2rem;
     transform: translateY(-50%);
     margin: 0;
+    font-size: 1.4rem;
   }
 
   /* MAIN */
