@@ -78,46 +78,54 @@
   }
   
   .test-accounts {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    position: fixed;
+    top: 20%;
+    right: 2rem;
+    transform: translateY(-50%);
+    background: #fff;
+    border: 1px solid #e0e0e0;
     border-radius: 10px;
-    padding: 1.2rem 2rem;
-    margin: 1.5rem 0 0 70em;
-    max-width: 400px;
-    font-family: inherit;
-    font-size: 2rem;
-    color: #333;
+    padding: 1.5rem 2rem;
+    width: max-content;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.4rem;
+    color: #444;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    z-index: 100;
   }
   
   .test-accounts__title {
-    margin: 0 0 0.8rem;
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
     font-weight: 600;
-    color: #333;
+    color: #444;
     letter-spacing: 0.5px;
+    white-space: nowrap;
   }
   
   .test-accounts__grid {
-    /* display: grid; */
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  
+  .test-accounts__grid span {
+    white-space: nowrap;
+    font-size: 1.3rem;
+    color: #555;
   }
   
   .test-accounts__grid strong {
-    color: #c4c2c2;
+    color: #888;
+    font-weight: 600;
   }
-
+  
   .test-accounts--sidebar {
     position: fixed;
-    top: 50%;
+    top: 33%;
     right: 2rem;
     transform: translateY(-50%);
     margin: 0;
-    max-width: 420px;
-    font-size: 1.4rem;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    z-index: 100;
   }
 
   /* MAIN */
@@ -332,4 +340,254 @@
   .timer {
     font-weight: 600;
   }
-  
+
+/* =============================
+   MOBILE (up to 480px)
+============================= */
+@media (max-width: 480px) {
+  html {
+    font-size: 45%;
+  }
+
+  body {
+    padding: 1rem;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0 1rem;
+    justify-content: center;
+  }
+
+  .welcome {
+    width: 100%;
+    text-align: center;
+    font-size: 1.6rem;
+  }
+
+  .logo {
+    height: 4rem;
+  }
+
+  .login {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .login__input {
+    width: 10rem;
+    font-size: 1.4rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .test-accounts {
+    position: static;
+    transform: none;
+    margin: 1.5rem auto;
+    width: 90%;
+    max-width: 100%;
+    font-size: 1.3rem;
+    text-align: center;
+  }
+
+  .test-accounts__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    text-align: left;
+  }
+
+  .test-accounts--sidebar {
+    position: static;
+    transform: none;
+    margin: 1.5rem auto;
+    width: 90%;
+  }
+
+  .app {
+    margin: 2rem auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 1.5rem;
+  }
+
+  .balance {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .balance__value {
+    font-size: 3.5rem;
+  }
+
+  .movements {
+    grid-row: auto;
+    max-height: 30rem;
+  }
+
+  .movements__row {
+    padding: 1.5rem 2rem;
+  }
+
+  .summary {
+    grid-row: auto;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .operation {
+    padding: 2rem 2.5rem;
+  }
+
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form.form--loan {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .logout-timer {
+    text-align: center;
+    margin-top: 1rem;
+  }
+}
+
+/* =============================
+   TABLET (481px - 768px)
+============================= */
+@media (min-width: 481px) and (max-width: 768px) {
+  html {
+    font-size: 52%;
+  }
+
+  body {
+    padding: 1.5rem;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0 1.5rem;
+  }
+
+  .welcome {
+    width: 100%;
+    text-align: center;
+  }
+
+  .login {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .test-accounts {
+    position: static;
+    transform: none;
+    margin: 1.5rem auto;
+    width: max-content;
+    font-size: 1.3rem;
+  }
+
+  .test-accounts--sidebar {
+    position: fixed;
+    top: auto;
+    bottom: 2rem;
+    right: 2rem;
+    left: auto;
+    transform: none;
+    font-size: 1.2rem;
+  }
+
+  .app {
+    margin: 2rem auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 1.5rem;
+  }
+
+  .balance {
+    flex-direction: row;
+    margin-bottom: 1rem;
+  }
+
+  .movements {
+    grid-row: auto;
+    max-height: 35rem;
+  }
+
+  .summary {
+    grid-row: auto;
+  }
+
+  .operation {
+    padding: 2.5rem 3rem;
+  }
+}
+
+/* =============================
+   LAPTOP (769px - 1024px)
+============================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+  html {
+    font-size: 56%;
+  }
+
+  body {
+    padding: 2rem;
+  }
+
+  .test-accounts {
+    top: 15%;
+    right: 1.5rem;
+    font-size: 1.3rem;
+    padding: 1.2rem 1.5rem;
+  }
+
+  .test-accounts--sidebar {
+    top: 33%;
+    right: 1.5rem;
+  }
+
+  .app {
+    max-width: 90rem;
+    margin: 3rem auto;
+    grid-template-columns: 4fr 3fr;
+  }
+
+  .balance__value {
+    font-size: 4rem;
+  }
+
+  .operation {
+    padding: 2.5rem 3rem;
+  }
+}
+
+/* =============================
+   DESKTOP (1025px and above)
+============================= */
+@media (min-width: 1025px) {
+  html {
+    font-size: 62.5%;
+  }
+
+  .test-accounts {
+    top: 20%;
+    right: 2rem;
+    font-size: 1.4rem;
+  }
+
+  .test-accounts--sidebar {
+    top: 33%;
+    right: 2rem;
+  }
+
+  .app {
+    max-width: 100rem;
+    margin: 4rem auto;
+  }
+}

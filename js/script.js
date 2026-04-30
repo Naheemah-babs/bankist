@@ -92,7 +92,7 @@ let currentAccount = {};
 //login eventlistener
 btnLogin.addEventListener('click', function (e){
   e.preventDefault();
-  let user = inputLoginUsername.value;
+  let user = inputLoginUsername.value.toLowerCase();
   let pin = Number(inputLoginPin.value);
 
   if (user === '' || pin === ''){
