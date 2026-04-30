@@ -25,7 +25,6 @@
           placeholder="user"
           class="login__input login__input--user"
         />
-        <!-- In practice, use type="password" -->
         <input
           type="text"
           placeholder="PIN"
@@ -35,6 +34,17 @@
         <button class="login__btn">&rarr;</button>
       </form>
     </nav>
+
+    <!-- TEST ACCOUNTS -->
+    <div class="test-accounts">
+      <p class="test-accounts__title"> Test Accounts</p>
+      <div class="test-accounts__grid">
+        <p>jerry10 / <strong>1111</strong></p>
+        <p>davis10 / <strong>2222</strong></p>
+        <p>thomas10 / <strong>3333</strong></p>
+        <p>sarah10 / <strong>4444</strong></p>
+      </div>
+    </div>
 
     <main class="app">
       <!-- BALANCE -->
@@ -49,7 +59,6 @@
       </div>
 
       <!-- TRANSACTIONS MOVEMENTS -->
-
       <div class="movements"></div>
 
       <!-- SUMMARY -->
@@ -101,10 +110,7 @@
         </form>
       </div>
 
-      <!-- LOGOUT TIMER -->
-      <p class="logout-timer">
-        You will be logged out in <span class="timer">05:00</span>
-      </p>
+     
     </main>
 
     <script type="module" src="js/script.js"></script>

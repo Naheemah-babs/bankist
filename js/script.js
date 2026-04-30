@@ -43,6 +43,8 @@ const account4 = {
 
 const accounts = [account1, account2, account3, account4];
 
+//sort
+let sorted = false;
 
 // Elements
 const labelWelcome = document.querySelector('.welcome');
@@ -55,6 +57,7 @@ const labelTimer = document.querySelector('.timer');
 
 const containerApp = document.querySelector('.app');
 const containerMovements = document.querySelector('.movements');
+const testAccountApp = document.querySelector('.test-accounts');
 
 const loginForm = document.querySelector('.login');
 const btnLogin = document.querySelector('.login__btn');
@@ -96,7 +99,7 @@ btnLogin.addEventListener('click', function (e){
       alert('Please enter both usernsme and pin')
       return;
   }
-  currentAccount = authenticateUser(user, pin, accounts, labelWelcome, containerApp, loginForm)
+  currentAccount = authenticateUser(user, pin, accounts, labelWelcome, containerApp, loginForm, testAccountApp)
   // console.log(currentAccount);
 
   //displAy trans
@@ -140,6 +143,19 @@ btnTransfer.addEventListener('click', function (e) {
   }
 });
 
+
+// sort transactions
+btnSort.addEventListener('click', function (e) {
+  e.preventDefault();
+  sorted = !sorted;
+
+  const sortedTransactions = [...currentAccount.transactions].sort((a, b) =>
+  sorted ? b - a : a - b
+);
+
+  displayTransactions({ ...currentAccount, transactions: sortedTransactions }, containerMovements);
+});
+
 //loan request 
 btnLoan.addEventListener('click', function (e) {
   // Prevent form from submitting
@@ -169,19 +185,15 @@ btnLoan.addEventListener('click', function (e) {
 
 //close account
 btnClose.addEventListener('click', function (e) {
-  // Prevent form from submitting
   e.preventDefault();
 
-  // Get user account data
   let closeUserName = inputCloseUsername.value;
   let closeUserPin = Number(inputClosePin.value);
 
-  if (closeUserName === '' || closeUserPin === ''){
-    alert('Please enter both usernsme and pin')
+  if (closeUserName === '' || closeUserPin === '') {
+    alert('Please enter both username and pin');
     return;
   } else {
-      closeAccount(closeUserName, closeUserPin, accounts, containerApp, labelWelcome)
+    closeAccount(closeUserName, closeUserPin, currentAccount, accounts, containerApp, labelWelcome, testAccountApp);
   }
-
-
 });

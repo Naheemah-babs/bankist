@@ -1,4 +1,4 @@
-export const authenticateUser = (user, pin, accounts, labelWelcome, containerApp, loginForm) => {
+export const authenticateUser = (user, pin, accounts, labelWelcome, containerApp, loginForm, testAccountApp) => {
     let currentAccount = accounts.find((cur) => {
         return cur.username === user && cur.pin === pin;
     });
@@ -11,6 +11,7 @@ export const authenticateUser = (user, pin, accounts, labelWelcome, containerApp
       }`;
       containerApp.style.opacity = 1;
       loginForm.style.display = 'none';
+      testAccountApp.classList.add('test-accounts--sidebar');
       return currentAccount;
     }
 };
